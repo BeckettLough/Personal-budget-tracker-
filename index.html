@@ -32,5 +32,11 @@ border-radius: 15px;
   <option>Fun</option>
   <option>Other</option>
 </select> 
-items.push({category: $('category').value}) 
+items.push({
+  description: $('description').value,
+  amount: Number($('amount').value),
+  type: $('type').value,
+  category: $('category').value
+}); 
 name.textContent = item.description + ' (' + (item.category || 'Other') + ')';
+
