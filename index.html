@@ -26,3 +26,11 @@ border-radius: 15px;
   </div>
 </body>
 </html> 
+<select id="category" aria-label="Category">
+  <option>Food</option>
+  <option>Rent</option>
+  <option>Fun</option>
+  <option>Other</option>
+</select> 
+items.push({category: $('category').value}) 
+name.textContent = item.description + ' (' + (item.category || 'Other') + ')';
