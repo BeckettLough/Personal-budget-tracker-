@@ -1,42 +1,73 @@
-<!DOCTYPE html> 
-<html lang="en"> 
-<head> 
-<meta charset="UTF-8"> 
-<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-<title> My Budget Tracker</title> 
-<style> 
-body {
-font-family: Arial, sans-serif; 
-background: #f1f5f9; 
-margin: 0; 
-padding:30px; 
-color: #172033; 
-} 
-.container { 
-max-width: 700px; 
-margin: auto; 
-background: white; 
-padding: 25px; 
-border-radius: 15px; 
-} </style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Budget Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+            color: #172033;
+        }
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+        }
+        select {
+            margin-top: 15px;
+            padding: 8px;
+            font-size: 16px;
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <h1>My Budget Tracker</h1>
-  </div>
+    <div class="container">
+        <h1>My Budget Tracker</h1>
+
+        <!-- Category dropdown -->
+        <label for="category">Category:</label>
+        <select id="category" aria-label="Category">
+            <option>Food</option>
+            <option>Rent</option>
+            <option>Fun</option>
+            <option>Other</option>
+        </select>
+
+        <!-- Display selected item -->
+        <p id="itemName"></p>
+    </div>
+
+    <script>
+        // Example items array
+        const items = [];
+
+        // Reference to dropdown and display element
+        const categorySelect = document.getElementById('category');
+        const nameDisplay = document.getElementById('itemName');
+
+        // Simulate adding an item when category changes
+        categorySelect.addEventListener('change', () => {
+            const selectedCategory = categorySelect.value;
+
+            // Example item object
+            const item = {
+                description: "Sample Item",
+                category: selectedCategory
+            };
+
+            // Push to items array
+            items.push(item);
+
+            // Update display
+            nameDisplay.textContent = `${item.description} (${item.category || 'Other'})`;
+        });
+    </script>
 </body>
-</html> 
-<select id="category" aria-label="Category">
-  <option>Food</option>
-  <option>Rent</option>
-  <option>Fun</option>
-  <option>Other</option>
-</select> 
-items.push({
-  description: $('description').value,
-  amount: Number($('amount').value),
-  type: $('type').value,
-  category: $('category').value
-}); 
-name.textContent = item.description + ' (' + (item.category || 'Other') + ')';
+</html>
 
